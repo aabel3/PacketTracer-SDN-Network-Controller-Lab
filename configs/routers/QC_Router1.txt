@@ -1,0 +1,36 @@
+! QC_Router1 - ISR4331
+enable
+configure terminal
+hostname QC_Router1
+ip domain-name csn305.ca
+interface GigabitEthernet0/0/0
+ description WAN
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/0/1
+ description LAN
+ ip address 172.16.19.1 255.255.0.0
+ no shutdown
+ exit
+router rip
+ version 2
+ no auto-summary
+ network 10.0.0.0
+ network 172.16.0.0
+ network 192.168.19.0
+ exit
+enable secret <strong-password>
+username csn305 secret <strong-password>
+crypto key generate rsa modulus 2048
+ip ssh version 2
+line console 0
+ password <strong-password>
+ login
+ exit
+line vty 0 4
+ transport input ssh
+ login local
+ exit
+end
+write memory
