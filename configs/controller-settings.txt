@@ -1,0 +1,32 @@
+# Packet Tracer Network Controller settings used in the lab
+# Passwords are placeholders. Do not commit real passwords.
+
+[Preferences]
+Options > Preferences > Miscellaneous > External Network Access:
+  Enable External Access for Network Controller REST API   = on
+Network Controller > Config > REAL WORLD > Controller:
+  Access Enabled, Server Status "Listening on port 58000"
+
+[Web UI]   http://172.16.19.254
+  Admin user         = csn305
+  Admin password     = <strong-password>
+
+[Provisioning > Credentials]
+  Username           = csn305
+  Password           = <strong-password>      (same as the device SSH login)
+  Description        = CSN305 Network Admin
+
+[Discovery]
+  Name               = CSN305 Network
+  Type               = CDP
+  IP address         = 172.16.19.4            (QC_QC_ASW1, where the controller connects)
+  Credential         = csn305 / CSN305 Network Admin
+
+[Policy > QoS]
+  Scope              = CSN305_DHCP            (the six switches, not the routers)
+  Policy             = DHCP_Policy, Business-Relevant, protocol DHCP, scope CSN305_DHCP
+
+[Policy > Network Settings]
+  DNS domain name    = NewCSN305.ca
+  DNS server         = 192.168.19.254
+  NTP server         = 192.168.19.254

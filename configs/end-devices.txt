@@ -1,0 +1,14 @@
+# End-device settings (static)
+# Domain name csn305.ca, DNS server 192.168.19.254 on every end device
+
+Ontario (gateway 192.168.19.1, mask 255.255.255.0)
+  DNSServer   192.168.19.254
+  AdminPC     192.168.19.10
+  ON-UserPC1  192.168.19.11
+
+Quebec (gateway 172.16.19.1, mask 255.255.0.0)
+  QC-UserLT1  172.16.19.10
+  QC-PR1      172.16.19.11
+  QC-SP1      172.16.19.12   (wireless)
+  QC-TB1      172.16.19.13   (wireless)
+  CSN305 Network Controller  172.16.19.254
